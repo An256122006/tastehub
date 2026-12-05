@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: user-service
+  config:
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:./user-service/.env[.properties]
+      - configserver:http://localhost:8888
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+social:
+  google:
+    client-id: ${GOOGLE_CLIENT_ID}
+  facebook:
+    app-id: ${FACEBOOK_APP_ID:}
+    app-secret: ${FACEBOOK_APP_SECRET:}
+    graph-version: ${FACEBOOK_GRAPH_VERSION:v27.0}
+esms:
+  url: https://rest.esms.vn/MainService.svc/json/SendMultipleMessage_V4_post_json/
+  api-key: ${ESMS_API_KEY}
+  secret-key: ${ESMS_SECRET_KEY}
+  brand-name: ${ESMS_BRAND_NAME:}
+  sms-type: ${ESMS_SMS_TYPE:8}
