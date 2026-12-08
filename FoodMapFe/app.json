@@ -1,0 +1,14 @@
+{
+  "name": "FoodMapFe",
+  "displayName": "TasteHub",
+  "expo": {
+    "icon": "./assets/icon.png",
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#C8442B"
+      }
+    }
+  }
+}
+
