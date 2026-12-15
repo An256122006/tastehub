@@ -1,6 +1,7 @@
 
 import React from 'react'
 import {
+    Image,
     Pressable,
     ScrollView,
     StyleSheet,
@@ -19,10 +20,13 @@ import {
     Settings,
     CircleHelp,
 } from 'lucide-react-native'
+import {Users} from "../api/typeApi.ts";
 
 type Props = {
     onLogout: () => void
     onBack: () => void
+    users?: Users | null
+    onEditProfile:()=>void
 }
 
 const profileItems = [
@@ -64,11 +68,9 @@ const profileItems = [
     },
 ]
 
-export default function ProfileScreen({ onLogout, onBack }: Props) {
+export default function ProfileScreen({ onLogout, onBack, users ,onEditProfile}: Props) {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-
-            {/* Header */}
             <View style={styles.topBar}>
                 <Pressable
                     onPress={onBack}
@@ -98,16 +100,19 @@ export default function ProfileScreen({ onLogout, onBack }: Props) {
                 contentContainerStyle={styles.scrollContent}
                 showsVerticalScrollIndicator={false}
             >
-                {/* Profile information */}
                 <View style={styles.profileCard}>
                     <View style={styles.avatar}>
-                        <Text style={styles.avatarText}>A</Text>
+                        {users?.avatarUrl ? (
+                            <Image source={{uri: users.avatarUrl}} style={styles.avatarImage} />
+                        ) : (
+                            <Text style={styles.avatarText}>{users?.fullName?.trim().charAt(0).toUpperCase() || 'A'}</Text>
+                        )}
                     </View>
 
                     <View style={styles.profileInfo}>
-                        <Text style={styles.name}>Đinh Trọng An</Text>
+                        <Text style={styles.name}>{users?.fullName}</Text>
                         <Text style={styles.email}>
-                            dinhtrongan2006@gmail.com
+                            {users?.email}
                         </Text>
 
                         <View style={styles.memberBadge}>
@@ -117,8 +122,6 @@ export default function ProfileScreen({ onLogout, onBack }: Props) {
                         </View>
                     </View>
                 </View>
-
-                {/* Account section */}
                 <View style={styles.section}>
                     <Text style={styles.sectionTitle}>
                         TÀI KHOẢN CỦA TÔI
@@ -138,7 +141,9 @@ export default function ProfileScreen({ onLogout, onBack }: Props) {
                                         styles.menuBorder,
                                     ]}
                                     onPress={() => {
-                                        // TODO: Điều hướng đến màn hình tương ứng
+                                        if (item.id=="edit") {
+                                            onEditProfile()
+                                        }
                                     }}
                                 >
                                     <View style={styles.menuIcon}>
@@ -166,8 +171,6 @@ export default function ProfileScreen({ onLogout, onBack }: Props) {
                         })}
                     </View>
                 </View>
-
-                {/* Logout */}
                 <Pressable
                     onPress={onLogout}
                     style={({ pressed }) => [
@@ -241,10 +244,15 @@ const styles = StyleSheet.create({
         width: 68,
         height: 68,
         borderRadius: 34,
+        borderWidth: 2.5,
+        borderColor: '#F27649',
         backgroundColor: '#25301D',
         alignItems: 'center',
         justifyContent: 'center',
+        overflow: 'hidden',
     },
+
+    avatarImage: {width: '100%', height: '100%', borderRadius: 34},
 
     avatarText: {
         fontSize: 28,

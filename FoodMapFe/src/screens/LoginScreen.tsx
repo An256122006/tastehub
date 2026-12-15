@@ -3,10 +3,11 @@ import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 
 import { ArrowRight, Check, Eye, EyeOff, Lock, Mail } from 'lucide-react-native'
 import Svg, { Path } from 'react-native-svg'
 import TasteHubLogo from '../components/TasteHubIcon'
+import type {loginRequest} from "../api/typeApi.ts";
 
 type LoginScreenProps = {
-    onNext?: () => void
     onRegister?: () => void
+    onSubmit:(request:loginRequest)=>void
 }
 
 function GoogleLogo({ size = 18 }: { size?: number }) {
@@ -43,7 +44,7 @@ function FacebookLogo({ size = 18 }: { size?: number }) {
     )
 }
 
-export default function LoginScreen({ onNext, onRegister }: LoginScreenProps) {
+export default function LoginScreen({ onRegister,onSubmit }: LoginScreenProps) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [showPassword, setShowPassword] = useState(false)
@@ -156,7 +157,7 @@ export default function LoginScreen({ onNext, onRegister }: LoginScreenProps) {
 
                     <TouchableOpacity
                         style={styles.primaryButton}
-                        onPress={onNext}
+                        onPress={()=>onSubmit({email,password})}
                         activeOpacity={0.85}
                     >
                         <Text style={styles.primaryText}>Đăng nhập</Text>

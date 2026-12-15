@@ -3,7 +3,7 @@ package org.example.userservice.security;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 
-import jakarta.ws.rs.NotFoundException;
+import org.example.userservice.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.example.userservice.model.entity.Roles;
 import org.example.userservice.model.entity.UserRoles;
@@ -63,7 +63,13 @@ public class JwtService {
     }
 
     public String getTokenType (String token){
-        return Jwts.parser().verifyWith(secretKey()).build().parseSignedClaims(token).getPayload().get("tokenType").toString();
+        Object tokenType = Jwts.parser()
+                .verifyWith(secretKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("tokenType");
+        return tokenType instanceof String ? (String) tokenType : null;
     }
 }
 

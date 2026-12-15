@@ -11,3 +11,7 @@ spring:
               uri: lb://user-service
               predicates:
                 - Path=/api/v1/auth/**
+            - id: user-profiles
+              uri: lb://user-service
+              predicates:
+                - Path=/api/v1/users/**

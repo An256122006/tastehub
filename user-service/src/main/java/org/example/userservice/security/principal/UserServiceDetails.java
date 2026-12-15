@@ -1,6 +1,7 @@
 package org.example.userservice.security.principal;
 
-import jakarta.ws.rs.NotFoundException;
+import org.example.userservice.exception.NotFoundException;
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.example.userservice.model.entity.Roles;
 import org.example.userservice.model.entity.UserRoles;
@@ -19,7 +20,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-
+@Data
 public class UserServiceDetails {
     private final UserRepository userRepository;
     private final RolesRepository rolesRepository;

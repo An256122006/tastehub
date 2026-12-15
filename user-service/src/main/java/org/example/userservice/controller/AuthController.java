@@ -1,19 +1,16 @@
 package org.example.userservice.controller;
 
 import jakarta.validation.Valid;
-import jakarta.ws.rs.ForbiddenException;
 import lombok.RequiredArgsConstructor;
-import org.example.userservice.model.dto.RegisterRequest;
-import org.example.userservice.model.dto.RegisterResponseDto;
-import org.example.userservice.model.dto.SendOtpRequest;
-import org.example.userservice.model.dto.VerityOtp;
+import org.example.userservice.model.dto.*;
+import org.example.userservice.security.principal.UserPrincipal;
 import org.example.userservice.service.AuthService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -44,7 +41,8 @@ public class AuthController {
         );
 
         if (!verified) {
-            throw new ForbiddenException("Invalid or expired OTP");
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("message", "Mã OTP không đúng hoặc đã hết hạn"));
         }
 
         return ResponseEntity.ok(
@@ -61,4 +59,22 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
     }
+    @PostMapping("/login")
+    public ResponseEntity<?>login(@Valid @RequestBody LoginRequestDto request) {
+        LoginResponseDto response =
+                authService.login(request);
+        return  ResponseEntity.ok(response);
+    }
+    @PostMapping("/refresh")
+    public  ResponseEntity<?>refresh(@Valid @RequestBody RefreshTokenRequestDto request) {
+        RefreshTokenResponseDto refreshTokenResponseDto=authService.refreshToken(request);
+        return  ResponseEntity.ok(refreshTokenResponseDto);
+    }
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @Valid @RequestBody LogoutRequestDto request) {
+        authService.logout(request);
+        return ResponseEntity.noContent().build();
+    }
+
 }

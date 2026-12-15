@@ -18,8 +18,8 @@ public class RegisterRequest {
     @Email(message = "Email không đúng định dạng")
     private String email;
 
-    @NotBlank(message = "Username không được để trống")
-    @Size(min = 3, max = 30, message = "Username phải từ 3 đến 30 ký tự")
+    @NotBlank(message = "Họ tên không được để trống")
+    @Size(min = 3, max = 30, message = "Họ tên phải từ 3 đến 30 ký tự")
     private String fullName;
 
     @NotBlank(message = "Mật khẩu không được để trống")

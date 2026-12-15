@@ -8,7 +8,10 @@
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#C8442B"
       }
-    }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "@react-native-community/datetimepicker"
+    ]
   }
 }
-

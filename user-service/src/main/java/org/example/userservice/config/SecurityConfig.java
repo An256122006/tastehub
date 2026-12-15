@@ -34,6 +34,8 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/users/profiles").authenticated()
+
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers("/error", "/error/**").permitAll()
                         .anyRequest().authenticated()

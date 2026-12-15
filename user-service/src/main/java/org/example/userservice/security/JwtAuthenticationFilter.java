@@ -48,6 +48,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         final String email;
         try {
+            if (!"ACCESS".equals(jwtService.getTokenType(token))) {
+                SecurityContextHolder.clearContext();
+                writeUnauthorized(response);
+                return;
+            }
             email = jwtService.extractEmail(token);
         } catch (JwtException | IllegalArgumentException exception) {
             SecurityContextHolder.clearContext();
@@ -56,6 +61,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         if (!StringUtils.hasText(email)) {
+            SecurityContextHolder.clearContext();
             writeUnauthorized(response);
             return;
         }

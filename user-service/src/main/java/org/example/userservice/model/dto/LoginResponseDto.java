@@ -10,8 +10,6 @@ import lombok.NoArgsConstructor;
 @Data
 @Builder
 public class LoginResponseDto {
-    private int status;
     private String token;
     private String refreshToken;
-    private String message;
 }
